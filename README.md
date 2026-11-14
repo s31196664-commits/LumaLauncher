@@ -6,7 +6,7 @@ Windows 平台的 Minecraft 启动器，使用 C# 和 WPF 编写，由 KK 制作
 
 ## 使用
 
-从 [Releases](../../releases) 下载启动器，放到一个可写的独立文件夹中运行。支持 Windows 10 / 11 x64。
+从 [Releases](https://github.com/s31196664-commits/LumaLauncher/releases) 下载启动器，放到一个可写的独立文件夹中运行。支持 Windows 10 / 11 x64。
 
 启动器会在旁边创建两个目录：
 
@@ -53,7 +53,7 @@ dotnet publish LumaLauncher.csproj -c Release -o artifacts
 
 ## 反馈
 
-在 [Issues](../../issues) 中说明操作步骤、游戏版本、加载器版本和报错。附日志前请删去账号令牌等个人信息，不要上传 `WG/data`。
+在 [Issues](https://github.com/s31196664-commits/LumaLauncher/issues) 中说明操作步骤、游戏版本、加载器版本和报错。附日志前请删去账号令牌等个人信息，不要上传 `WG/data`。
 
 ## 许可
 
