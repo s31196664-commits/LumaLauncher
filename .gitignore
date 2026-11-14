@@ -1,0 +1,36 @@
+bin/
+obj/
+artifacts/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Runtime and player data
+WG/
+.minecraft/
+mc/
+data/
+dependencies/
+downloads/
+logs/
+selftest-*/
+selftest-report.txt
+crash.log
+accounts.bin
+account.bin
+settings.json
+
+# Local credentials and signing keys
+.env
+.env.*
+*.key
+*.pfx
+*.p12
+*private*.pem
+publication-backups/
+
+# Release binaries belong in GitHub Releases
+*.exe
+*.zip
+*.pdb

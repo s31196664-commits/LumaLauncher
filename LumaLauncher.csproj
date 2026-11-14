@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LumaLauncher</AssemblyName><Version>3.3.0</Version>
+    <InformationalVersion>3.3.0+2026102406</InformationalVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier><RuntimeFrameworkVersion>8.0.32</RuntimeFrameworkVersion>
+    <PublishSingleFile>true</PublishSingleFile><SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile><DebugType>none</DebugType>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Luma.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" /></ItemGroup>
+  <ItemGroup><Resource Include="Assets\*.png" /></ItemGroup>
+  <ItemGroup><Resource Include="Luma.ico" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Installers\LumaOptifineInstall.class" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="UpdatePublicKey.pem" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="ReleaseHistory.json" /></ItemGroup>
+</Project>

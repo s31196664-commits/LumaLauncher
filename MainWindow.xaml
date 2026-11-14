@@ -1,0 +1,113 @@
+<Window x:Class="LumaLauncher.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" xmlns:local="clr-namespace:LumaLauncher" Title="微光 · Luma Launcher" Icon="Luma.ico" Width="1180" Height="810" MinWidth="1080" MinHeight="740" WindowStartupLocation="CenterScreen" Background="#111722" WindowStyle="None" Foreground="#EEF2F8">
+ <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="6" CornerRadius="12" GlassFrameThickness="0"/></shell:WindowChrome.WindowChrome>
+ <Border x:Name="WindowSurface" BorderBrush="#30394B" BorderThickness="1" CornerRadius="12">
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="205"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border x:Name="SidebarSurface" Background="#171E2B" CornerRadius="12,0,0,12" BorderBrush="#283043" BorderThickness="0,0,1,0">
+    <Grid Margin="18,28,18,20"><Grid.RowDefinitions><RowDefinition Height="104"/><RowDefinition Height="*"/><RowDefinition Height="172"/></Grid.RowDefinitions>
+     <StackPanel Margin="14,0,0,0"><StackPanel Orientation="Horizontal"><Border Width="36" Height="36" Background="#8CE8C2" CornerRadius="11"><Image x:Name="BrandIcon" Width="32" Height="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/></Border><StackPanel Margin="11,-2,0,0"><TextBlock Text="微光" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="LUMA LAUNCHER" Foreground="#6E7E95" FontSize="9" Margin="1,2,0,0"/></StackPanel></StackPanel><TextBlock Text="让每次出发，都轻一点。" Foreground="#7F8A9F" FontSize="11" Margin="0,18,0,0"/></StackPanel>
+     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel>
+      <TextBlock Text="你的空间" Foreground="#6A778D" FontSize="10" Margin="18,0,0,12"/>
+      <Button x:Name="NavHome" Style="{StaticResource Nav}" Tag="home" Click="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" Margin="0,2,13,0" FontSize="16"/><TextBlock Text="开始游戏"/></StackPanel></Button>
+      <Button x:Name="NavDownload" Style="{StaticResource Nav}" Click="ToggleDownloadMenu"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" Margin="0,2,13,0" FontSize="16"/><TextBlock Text="下载资源"/><TextBlock x:Name="DownloadChevron" Text="⌄" Margin="17,0,0,0"/></StackPanel></Button>
+      <StackPanel x:Name="DownloadMenu" Height="0" Visibility="Collapsed" ClipToBounds="True" Margin="16,0,0,0">
+       <Button x:Name="NavRelease" Style="{StaticResource Nav}" Tag="release" Content="原版游戏" Padding="18,8" Margin="0,1" FontSize="12" Click="Navigate"/>
+       <Button x:Name="NavMod" Style="{StaticResource Nav}" Tag="mod" Content="模组" Padding="18,8" Margin="0,1" FontSize="12" Click="Navigate"/>
+       <Button x:Name="NavModpack" Style="{StaticResource Nav}" Tag="modpack" Content="整合包" Padding="18,8" Margin="0,1" FontSize="12" Click="Navigate"/>
+       <Button x:Name="NavResourcepack" Style="{StaticResource Nav}" Tag="resourcepack" Content="资源包" Padding="18,8" Margin="0,1" FontSize="12" Click="Navigate"/>
+       <Button x:Name="NavShader" Style="{StaticResource Nav}" Tag="shader" Content="光影包" Padding="18,8" Margin="0,1" FontSize="12" Click="Navigate"/>
+      </StackPanel>
+      <TextBlock Text="管理" Foreground="#6A778D" FontSize="10" Margin="18,18,0,10"/>
+      <Button x:Name="NavTasks" Style="{StaticResource Nav}" HorizontalContentAlignment="Stretch" Tag="tasks" Click="Navigate"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE9F9;" FontFamily="Segoe MDL2 Assets" Margin="0,2,13,0" FontSize="16"/><TextBlock Grid.Column="1" Text="下载任务"/><Border x:Name="DownloadBadge" Grid.Column="2" Visibility="Collapsed" Background="#8CE8C2" CornerRadius="8" MinWidth="20" Height="18" Padding="5,1" Margin="5,-4,-5,0" VerticalAlignment="Top"><TextBlock x:Name="DownloadBadgeText" Text="0" FontSize="10" FontWeight="SemiBold" Foreground="#13382B" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid></Button>
+      <Button x:Name="NavSettings" Style="{StaticResource Nav}" Tag="settings" Click="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Margin="0,2,13,0" FontSize="16"/><TextBlock Text="设置"/><TextBlock x:Name="SettingsUpdateDot" Text="●" FontSize="8" Foreground="#8CE8C2" Margin="13,5,0,0" Visibility="Collapsed"/></StackPanel></Button>
+      <Button x:Name="NavAbout" Style="{StaticResource Nav}" Tag="about" Click="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Margin="0,2,13,0" FontSize="16"/><TextBlock Text="关于微光"/></StackPanel></Button>
+     </StackPanel></ScrollViewer>
+     <StackPanel Grid.Row="2" VerticalAlignment="Bottom"><Grid Height="68" Margin="0,0,0,10"><Border x:Name="DownloadToast" Background="#20352F" BorderBrush="#3A5F52" BorderThickness="1" CornerRadius="11" Padding="11,9" Opacity="0" IsHitTestVisible="False" VerticalAlignment="Bottom"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock x:Name="DownloadToastIcon" Text="↓" Foreground="#8CE8C2" FontSize="16" VerticalAlignment="Center"/><TextBlock x:Name="DownloadToastText" Grid.Column="1" Foreground="#B8F2D9" FontSize="11" TextWrapping="Wrap" MaxHeight="48" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/></Grid></Border></Grid><Border Background="#202E33" BorderBrush="#31483F" BorderThickness="1" Padding="13,12" CornerRadius="10"><StackPanel><TextBlock Text="●  便携模式" Foreground="#8CE8C2" FontSize="12"/><TextBlock Text="WG 储存 · .minecraft" Foreground="#869B9B" FontSize="10" Margin="0,6,0,0"/></StackPanel></Border><TextBlock x:Name="BuildCaption" FontSize="9" Foreground="#647086" Margin="8,16,0,0"/></StackPanel>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="1"><Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="36"/></Grid.RowDefinitions>
+    <Grid Margin="30,0,12,0"><TextBlock x:Name="EditionCaption" Text="MINECRAFT JAVA EDITION" Foreground="#69778D" FontSize="10" VerticalAlignment="Center"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" shell:WindowChrome.IsHitTestVisibleInChrome="True"><Button x:Name="EditionSwitch" Content="JAVA  ⇄" Foreground="#8CE8C2" Background="#1A3030" Padding="13,6" Margin="0,5,18,5" FontSize="10" Click="EditionClick" ToolTip="切换为基岩版"/><TextBlock x:Name="AccountBadge" Text="本地离线档案" Foreground="#A1ADBF" VerticalAlignment="Center" FontSize="11" Margin="0,0,22,0"/><Button Content="─" Width="36" Padding="0" Background="Transparent" Click="MinimizeWindow" ToolTip="最小化"/><Button Content="□" Width="36" Padding="0" Background="Transparent" Click="MaximizeWindow" ToolTip="最大化 / 还原"/><Button Content="✕" Width="36" Padding="0" Background="Transparent" Click="CloseWindow" ToolTip="关闭"/></StackPanel></Grid>
+    <Grid x:Name="PageHost" Grid.Row="1" Margin="30,8,30,12">
+     <ScrollViewer x:Name="HomePage" local:SmoothScroll.Enabled="True"><StackPanel>
+      <Grid Margin="0,0,0,21"><StackPanel><TextBlock Text="准备好，探索下一个世界。" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="方块之间，自有无限可能。" Foreground="#919DB1" FontSize="12" Margin="0,9,0,0"/></StackPanel><Border HorizontalAlignment="Right" VerticalAlignment="Center" BorderBrush="#31483F" BorderThickness="1" CornerRadius="14" Padding="12,6"><TextBlock Text="JAVA EDITION" Foreground="#8CE8C2" FontSize="10"/></Border></Grid>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Border Background="{DynamicResource Panel}" BorderBrush="#303E4E" BorderThickness="1" CornerRadius="14" Padding="19,20">
+        <StackPanel>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="HomeOnlineTab" Content="正版" Padding="12,10" Margin="0,0,5,0" Click="HomeOnlineClick"/><Button x:Name="HomeOfflineTab" Grid.Column="1" Content="离线" Padding="12,10" Margin="5,0,0,0" Click="HomeOfflineClick"/></Grid>
+         <Border Width="104" Height="104" Background="#293A43" BorderBrush="#426052" BorderThickness="1" CornerRadius="14" Padding="9" Margin="0,25,0,0"><Grid><Image x:Name="HomeAvatar" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Uniform"/><TextBlock x:Name="HomeAnonymous" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="50" Foreground="#8CE8C2" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/></Grid></Border>
+         <TextBlock x:Name="HomeAccountName" Text="你好，冒险家" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,17,0,0" TextTrimming="CharacterEllipsis" MaxWidth="200"/>
+         <TextBlock x:Name="HomeAccountInfo" Text="离线档案" FontSize="11" Foreground="#8CE8C2" HorizontalAlignment="Center" Margin="0,8,0,21"/>
+         <StackPanel x:Name="HomeOfflinePanel"><TextBlock Text="玩家名称" FontSize="11" Foreground="#919DB1" Margin="0,0,0,9"/><TextBox x:Name="HomeOfflineName" MaxLength="16" TextChanged="OfflineNameChanged" KeyDown="OfflineNameKeyDown"/><TextBlock x:Name="OfflineNameHint" Text="输入名称，自动保存与分配头像" Foreground="#83928F" FontSize="10" TextWrapping="Wrap" Margin="0,9,0,0"/><TextBlock Text="默认皮肤由游戏按 UUID 分配。更换名称会改变 UUID；联机与皮肤模组可能影响最终显示。" Foreground="#939FB2" FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"/></StackPanel>
+         <StackPanel x:Name="HomeOnlinePanel" Visibility="Collapsed">
+          <StackPanel x:Name="HomeAccountActions" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,-7,0,15">
+           <Button Content="&#xE771;" FontFamily="Segoe MDL2 Assets" Padding="11,9" Margin="0,0,5,0" ToolTip="皮肤与披风" Click="HomeSkinMenuClick"/>
+           <Button Content="&#xE70F;" FontFamily="Segoe MDL2 Assets" Padding="11,9" Margin="0,0,5,0" ToolTip="账户资料" Click="HomeProfileMenuClick"/>
+           <Button Content="&#xE8AB;" FontFamily="Segoe MDL2 Assets" Padding="11,9" ToolTip="切换账号" Click="HomeSwitchAccountClick"/>
+          </StackPanel>
+          <TextBlock x:Name="HomeOnlineHint" FontSize="10" Foreground="#939FB2" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
+           <ComboBox x:Name="HomeAccountPicker" MinWidth="0" FontSize="11" SelectionChanged="HomeAccountSelectionChanged" ToolTip="选择已保存账号，或添加新账号"/>
+           <Button x:Name="HomeLoginButton" Grid.Column="1" Content="登录" Style="{StaticResource Primary}" Margin="7,0,0,0" Padding="7,10" Click="HomeLoginClick"/>
+          </Grid>
+          <WrapPanel HorizontalAlignment="Center" Margin="0,10,0,0"><Button Content="购买正版 ↗" FontSize="10" Padding="7,9" Foreground="#8CE8C2" Background="Transparent" Click="HomePurchaseClick"/><Button Content="前往官网 ↗" FontSize="10" Padding="7,9" Foreground="#9FAFC2" Background="Transparent" Click="HomeOfficialClick"/></WrapPanel>
+          <Button x:Name="HomeRefreshAvatar" Content="刷新账户头像" Padding="12,8" FontSize="10" Margin="0,4,0,0" Click="RefreshAvatarClick"/>
+          <Button x:Name="HomeLogoutButton" Content="退出当前账号" Padding="12,8" FontSize="10" Background="Transparent" Foreground="#8F9BAF" Margin="0,2,0,0" Click="HomeLogoutClick"/>
+         </StackPanel>
+         <Border x:Name="LaunchProgressPanel" Visibility="Collapsed" Background="#202E35" BorderBrush="#39504A" BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,15,0,0">
+          <StackPanel><TextBlock x:Name="LaunchProgressTitle" FontSize="12" Foreground="#D5E8DE"/><ProgressBar x:Name="LaunchProgressBar" Minimum="0" Maximum="100" Height="5" Margin="0,11,0,9"/><TextBlock x:Name="LaunchProgressDetail" FontSize="10" Foreground="#9FAFB0" TextWrapping="Wrap" MaxHeight="60"/></StackPanel>
+         </Border>
+         <Border Height="1" Background="#2D394A" Margin="0,24,0,17"/>
+         <TextBlock Text="你的身份，你的冒险。" FontSize="11" Foreground="#84978F" TextAlignment="Center"/>
+         <TextBlock Text="账户与游戏版本独立切换" FontSize="10" Foreground="#65748B" TextAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+       </Border>
+       <StackPanel Grid.Column="2">
+      <Border x:Name="HomeGameCard" Background="#1B2632" BorderBrush="#304A43" BorderThickness="1" CornerRadius="14" Padding="20,19">
+       <StackPanel><Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="当前游戏" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/><Button x:Name="ManageGameRootsButton" Grid.Column="1" Content="管理游戏文件夹" FontSize="11" Padding="11,8" Margin="8,-4,0,0" Background="#243C3B" Foreground="#A0E8CC" ToolTip="管理已添加的游戏目录，或删除整个游戏文件夹" Click="ManageGameRootsClick"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="19"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+         <StackPanel><TextBlock Text="版本文件夹" Foreground="#91A39F" FontSize="11"/><ComboBox x:Name="HomeRoots" Margin="0,8,0,0" SelectionChanged="HomeRootChanged"/></StackPanel>
+         <Border Grid.Column="1" Width="1" Background="#3B514B" Margin="0,3"/>
+         <StackPanel Grid.Column="2"><TextBlock Text="游戏版本" Foreground="#91A39F" FontSize="11"/><ComboBox x:Name="HomeVersions" Margin="0,8,0,0" SelectionChanged="HomeVersionChanged"><ComboBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal"><Image Source="{Binding Icon}" Width="24" Height="24" Margin="0,0,9,0" RenderOptions.BitmapScalingMode="NearestNeighbor"/><TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></StackPanel></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+        </Grid>
+        <TextBlock x:Name="HomeVersionDetail" Foreground="#91A39F" FontSize="10" Margin="0,10,0,14" TextTrimming="CharacterEllipsis"/>
+        <Button x:Name="LaunchButton" Style="{StaticResource Primary}" Padding="18,15" Click="LaunchClick"><StackPanel Orientation="Horizontal"><TextBlock x:Name="LaunchIcon" Text="&#xE768;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="#17392E" Margin="0,0,12,0"/><TextBlock x:Name="LaunchLabel" Text="启动游戏" FontSize="16" FontWeight="SemiBold" Foreground="#17392E"/></StackPanel></Button>
+       </StackPanel>
+      </Border>
+      <UniformGrid Columns="3" Rows="2" Margin="-4,12,-4,0">
+       <Button Content="管理游戏" FontSize="11" Margin="4" Padding="8,12" Click="ManageGameClick"/>
+       <Button Content="管理 Mod" FontSize="11" Margin="4" Padding="8,12" Tag="mod" Click="ManageContentClick"/>
+       <Button Content="管理资源包" FontSize="11" Margin="4" Padding="8,12" Tag="resourcepack" Click="ManageContentClick"/>
+       <Button Content="管理光影" FontSize="11" Margin="4" Padding="8,12" Tag="shader" Click="ManageContentClick"/>
+       <Button Content="添加已有整合包" FontSize="11" Margin="4" Padding="8,12" Click="HomeImportPackClick"/>
+       <Button Content="添加已有文件夹" FontSize="11" Margin="4" Padding="8,12" Click="HomeAddRootClick"/>
+      </UniformGrid>
+      <Border x:Name="HeroPanel" Height="230" Margin="0,18,0,0" CornerRadius="16" ClipToBounds="True" Background="#23394A" SizeChanged="HeroSizeChanged">
+       <Grid ClipToBounds="True">
+        <Rectangle x:Name="HeroGradient"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1E3248"/><GradientStop Color="#325A5A" Offset=".65"/><GradientStop Color="#799779" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+        <Viewbox x:Name="HeroMountains" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"><Canvas Width="900" Height="300" ClipToBounds="True">
+         <Ellipse x:Name="Moon" Width="83" Height="83" Canvas.Left="684" Canvas.Top="24" Fill="#D9EBD3" Opacity=".85"><Ellipse.Effect><DropShadowEffect Color="#A8F7CF" BlurRadius="65" ShadowDepth="0" Opacity=".35"/></Ellipse.Effect></Ellipse>
+         <Path Fill="#416960" Data="M 300,300 480,112 550,178 647,87 770,207 850,137 950,250 950,320 Z"/>
+         <Path Fill="#578371" Opacity=".65" Data="M 463,130 480,112 510,140 489,134 479,142 Z M 617,116 647,87 681,123 657,112 645,119 636,107 Z"/>
+         <Path Fill="#24494C" Data="M 180,300 390,177 465,216 551,154 675,251 784,191 950,287 950,320 Z"/>
+         <Path Fill="#173B40" Data="M 0,220 99,184 222,255 355,226 486,278 612,246 770,300 900,272 940,320 0,320 Z"/>
+         <Path Fill="#102C34" Data="M 0,262 182,250 290,284 451,270 596,310 780,281 900,300 900,330 0,330 Z"/>
+         <Path Fill="#96C9AC" Opacity=".35" Data="M 510,300 565,274 548,259 568,250 554,263 589,273 563,300 Z"/>
+         <Path Fill="#0C252D" Data="M 720,300 720,239 700,239 715,215 705,215 723,183 742,215 732,215 748,239 729,239 729,300 Z M 782,310 782,259 766,259 778,240 771,240 785,214 800,240 793,240 806,259 790,259 790,310 Z M 858,310 858,219 829,219 851,187 838,187 864,143 891,187 877,187 900,219 872,219 872,310 Z"/>
+         <Canvas x:Name="Stars"><Ellipse Width="3" Height="3" Fill="#E1F7D7" Canvas.Left="530" Canvas.Top="39"/><Ellipse Width="2" Height="2" Fill="#E1F7D7" Canvas.Left="813" Canvas.Top="35"/><Ellipse Width="3" Height="3" Fill="#E1F7D7" Canvas.Left="602" Canvas.Top="69"/><Ellipse Width="2" Height="2" Fill="#E1F7D7" Canvas.Left="463" Canvas.Top="67"/><Ellipse Width="2" Height="2" Fill="#E1F7D7" Canvas.Left="843" Canvas.Top="91"/></Canvas>
+        </Canvas></Viewbox>
+        <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#E8192938"/><GradientStop Color="#60192938" Offset=".52"/><GradientStop Color="#00192938" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+        <StackPanel Margin="29,28,0,0" VerticalAlignment="Top"><TextBlock Text="A LITTLE LIGHT.  A BIG WORLD." FontSize="10" Foreground="#A6CABD"/><TextBlock Text="世界很大，&#x0a;从这里出发。" FontSize="34" LineHeight="47" FontWeight="SemiBold" Margin="0,15,0,0"/><TextBlock Text="轻盈启程 · 自由探索" Foreground="#B5CEC6" FontSize="12" Margin="0,14,0,0"/></StackPanel>
+        <TextBlock Text="LUMA LANDSCAPES  /  001" FontSize="8" Foreground="#87ABA0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,16"/>
+       </Grid>
+      </Border>
+
+       </StackPanel>
+      </Grid>
+     </StackPanel></ScrollViewer>
+     <ScrollViewer x:Name="OtherPage" local:SmoothScroll.Enabled="True" Visibility="Collapsed"><StackPanel x:Name="PageContent"/></ScrollViewer><StackPanel x:Name="InstallFooter" Panel.ZIndex="10" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+    </Grid>
+    <Grid Grid.Row="2" Background="#141C28"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="StatusText" Text="微光已就绪" FontSize="10" Foreground="#8B9BAF" Margin="30,0,16,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/><TextBlock Grid.Column="1" Text="PORTABLE  ·  WINDOWS x64" FontSize="9" Foreground="#647187" Margin="0,0,30,0" VerticalAlignment="Center"/></Grid>
+   </Grid>
+  </Grid>
+ </Border>
+</Window>
